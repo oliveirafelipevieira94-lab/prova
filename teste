@@ -1,0 +1,139 @@
+usuarios = [
+    {
+        "nome": "Administrador",
+        "login": "usuario1",
+        "senha": "12345"
+    }   "email": "anonimo@gmail",
+]
+
+usuario_logado = ""
+
+while True:
+    print("\033c", end="")
+    print("SISTEMA DE USUÁRIOS\n")
+
+    if usuario_logado == "":
+        print("=== LOGIN ===")
+        
+        email= input("Digite seu Email: ")
+        login = input("Digite seu login: ")
+        senha = input("Digite sua senha: ")
+
+        encontrado = False
+
+        for usuario in usuarios:
+            if usuario["login"] == login and usuario["senha"] == senha and ["email"]:
+                encontrado = True
+                usuario_logado = login
+
+        if encontrado:
+            print("\nLogin realizado com sucesso!")
+            input("ENTER para continuar...")
+        else:
+            input("\nLogin ou senha inválidos! ENTER para tentar novamente.")
+
+    else:
+        print("=== MENU PRINCIPAL ===")
+        print("Usuário logado:", usuario_logado)
+        print("1 - Inserir usuário")
+        print("2 - Pesquisar usuário")
+        print("3 - Remover usuário")
+        print("4 - Listar todos os usuários")
+        print("5 - Reiniciar sistema")
+
+        opcao = input("\nEscolha uma opção: ")
+
+        if opcao == "1":
+            print("\n=== CADASTRAR USUÁRIO ===")
+            nome = input("Digite o nome: ")
+            login = input("Digite o login: ")
+            senha = input("Digite a senha: ")
+
+            encontrado = False
+
+            if nome == "" or login == "" or senha == "":
+                print("\nPreencha todos os campos!")
+            elif len(senha) < 4:
+                print("\nA senha deve ter pelo menos 4 caracteres!")
+            else:
+                for usuario in usuarios:
+                    if usuario["login"] == login:
+                        encontrado = True
+
+                if encontrado:
+                    print("\nEsse login já está cadastrado!")
+                else:
+                    novo_usuario = {
+                        "nome": nome,
+                        "login": login,
+                        "senha": senha
+                    }
+
+                    usuarios.append(novo_usuario)
+                    print("\nUsuário cadastrado com sucesso!")
+
+            input("\nENTER para continuar...")
+
+        elif opcao == "2":
+            print("\n=== PESQUISAR USUÁRIO ===")
+            login = input("Digite o login: ")
+
+            encontrado = False
+
+            for usuario in usuarios:
+                if usuario["login"] == login:
+                    print("\nUsuário encontrado!")
+                    print("Nome:", usuario["nome"])
+                    print("Login:", usuario["login"])
+                    encontrado = True
+
+            if not encontrado:
+                print("\nUsuário não encontrado!")
+
+            input("\nENTER para continuar...")
+
+        elif opcao == "3":
+            print("\n=== REMOVER USUÁRIO ===")
+            login = input("Digite o login: ")
+
+            encontrado = False
+
+            for usuario in usuarios:
+                if usuario["login"] == login:
+                    encontrado = True
+
+                    if usuario["login"] == "usuario1":
+                        print("\nNão é permitido remover o administrador!")
+                    elif usuario["login"] == usuario_logado:
+                        print("\nNão é permitido remover o usuário logado!")
+                    else:
+                        usuarios.remove(usuario)
+                        print("\nUsuário removido com sucesso!")
+
+                    break
+
+            if not encontrado:
+                print("\nUsuário não encontrado!")
+
+            input("\nENTER para continuar...")
+
+        elif opcao == "4":
+            print("\n=== LISTA DE USUÁRIOS ===")
+
+            if len(usuarios) == 0:
+                print("Nenhum usuário cadastrado.")
+            else:
+                for usuario in usuarios:
+                    print("Login:", usuario["login"])
+                    print("Nome:", usuario["nome"])
+                    print("Email:", usuario["email"])
+
+            input("\nENTER para continuar...")
+
+        elif opcao == "5":
+            print("\nReiniciando sistema...")
+            usuario_logado = ""
+            input("\nENTER para continuar...")
+
+        else:
+            input("\nOpção inválida! ENTER para continuar...")
